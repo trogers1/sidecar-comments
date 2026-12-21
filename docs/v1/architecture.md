@@ -2,13 +2,13 @@
 
 ## Planned module and packages
 
-Future Go code is module `github.com/trogers1/sidecar-comments`, Go 1.27.1 via `mise`. Planned boundaries are `cmd/sidecar` and `internal/{cli,domain,format,operations,store}`. Dependencies point inward only: command → CLI → operations → domain; CLI → format/store; store → format/domain; format → domain. Domain imports no sibling internal package. Neovim Lua and contract runners invoke the executable only. No production, test, fixture, subprocess, CI, or runtime code accesses `../config`.
+Future Go code is module `github.com/trogers1/sidecar-comments`, Go 1.27.1 via `mise`. Planned boundaries are `cmd/sidecar` and `internal/{cli,domain,format,operations,store}`. Dependencies point inward only: command → CLI → operations → domain; CLI → format/store; store → format/domain; format → domain. Domain imports no sibling internal package. External clients and contract runners invoke the executable only. No production, test, fixture, subprocess, CI, or runtime code accesses `../config`.
 
 `domain` owns constructors and immutable typed values. `format` owns byte parser, repair AST, canonical encoder, and metadata token validation. `operations` owns pure sequential semantics. `store` owns secure filesystem transactions. `cli` owns standard `flag` command parsing, DTO boundaries, envelopes, and exit mapping. Standard `flag` is mandatory unless a documented failing requirement proves it inadequate; no general CLI framework is allowed by default.
 
 ## Trust boundaries and code principles
 
-File bytes, flags, stdin, JSON, and Lua output are untrusted. Decode them into concrete DTO structs, validate tokens/duplicate keys/schema/version/limits, then call constructors. Ordinary checked byte/string conversion and `encoding/json` to concrete DTOs are allowed. Production code MUST NOT use `unsafe`; `any`; `map[string]any`; unchecked named-type conversion from untrusted values; reflection-based domain dispatch; trust-boundary type-assertion dispatch; or nonexhaustive tagged-union switching. Use explicit branches for every closed-union tag and fail unknown values.
+File bytes, flags, stdin, and JSON are untrusted. Decode them into concrete DTO structs, validate tokens/duplicate keys/schema/version/limits, then call constructors. Ordinary checked byte/string conversion and `encoding/json` to concrete DTOs are allowed. Production code MUST NOT use `unsafe`; `any`; `map[string]any`; unchecked named-type conversion from untrusted values; reflection-based domain dispatch; trust-boundary type-assertion dispatch; or nonexhaustive tagged-union switching. Use explicit branches for every closed-union tag and fail unknown values.
 
 Prefer small pure functions, immutable values, explicit errors, bounded streaming reads, and dependency injection only for clock/randomness/filesystem failure tests. Do not hide failures with defaults, retries beyond specified bounds, silent normalization, recovery, or compatibility behavior. Comments explain invariants and security reasons, not restate syntax. Error strings exposed by protocol are stable symbols, while OS detail stays out of the contract.
 

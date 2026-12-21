@@ -7,6 +7,10 @@
 > `contracts/runner/README.md`. The historical cutover runbook and replacement
 > skill deliverables are superseded by `docs/v1/compatibility.md`: callers own
 > cutover outside this repository, with no runtime/test dependency on `../config`.
+> **Editor scope superseded.** The adapter, Lua API, headless editor tests, and
+> editor-specific phase/release gates below are historical proposals, not current
+> repository obligations. Editor plugins are maintained elsewhere; this repository
+> owns the CLI and its public protocol.
 
 ## 1. Scope, hard cut, and engineering rules
 

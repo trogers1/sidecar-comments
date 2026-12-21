@@ -8,7 +8,7 @@ Any future protocol/format change requires a new explicit version, published sch
 
 ## Provisioning and supported environments
 
-A fresh clone provisions Go **1.27.1** with `mise` using the checked-in `mise.toml`; the final implementation must pin precisely `go = "1.27.1"`, not a floating minor. It uses module `github.com/trogers1/sidecar-comments`. Neovim integration requires 0.12. Supported mutation test/release environments are current macOS on Apple Silicon (`darwin/arm64`) and Ubuntu LTS on x86-64 (`linux/amd64`) with local POSIX filesystem semantics named in [storage-security](storage-security.md). Other OS/architectures may run read-only CLI operations but mutations hard-fail.
+A fresh clone provisions Go **1.27.1** with `mise` using the checked-in `mise.toml`; the final implementation must pin precisely `go = "1.27.1"`, not a floating minor. It uses module `github.com/trogers1/sidecar-comments`. Supported mutation test/release environments are current macOS on Apple Silicon (`darwin/arm64`) and Ubuntu LTS on x86-64 (`linux/amd64`) with local POSIX filesystem semantics named in [storage-security](storage-security.md). Other OS/architectures may run read-only CLI operations but mutations hard-fail.
 
 Builds must be reproducible from tracked files: documented `mise install`, `make build`, and checked-in dependency checksums only. No untracked tool, external configuration repository, or `../config` inventory is allowed.
 

@@ -12,7 +12,6 @@ This directory is the complete v1 contract. Terms **MUST**, **MUST NOT**, **SHOU
 | [protocol](protocol.md) and [schema/v1.json](schema/v1.json) | JSON envelopes, DTOs, normative machine-readable schema, errors |
 | [cli](cli.md) | command syntax and operation semantics |
 | [storage-security](storage-security.md) | secure transactions, locking, durability |
-| [neovim](neovim.md) | adapter boundary and UX safety |
 | [architecture](architecture.md) | implementation boundaries and engineering rules |
 | [compatibility](compatibility.md) | support, provisioning, cutover, recovery |
 | [conformance](conformance.md) | fixtures, properties, phases, release gate |
@@ -38,4 +37,4 @@ This directory is the complete v1 contract. Terms **MUST**, **MUST NOT**, **SHOU
 
 ## Out of scope
 
-No legacy parser/migration/shim, GitLab integration, streaming JSONL, configuration discovery, source writeback, or Neovim parser/serializer belongs to v1. A future version must explicitly version any addition.
+No legacy parser/migration/shim, GitLab integration, streaming JSONL, configuration discovery, source writeback, or editor-plugin implementation belongs to v1. A future version must explicitly version any addition.

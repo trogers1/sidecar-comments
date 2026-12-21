@@ -1769,18 +1769,6 @@
       "normative_source": "docs/v1/index.md"
     },
     {
-      "id": "SHADOW-V2-BHV-RED-NEOVIM-FAIL-CLOSURE",
-      "kind": "v1_required_red",
-      "legacy_id": "BHV-RED-NEOVIM-FAIL-CLOSURE",
-      "aliases": [
-        "BHV-RED-NEOVIM-FAIL-CLOSURE"
-      ],
-      "status": "pending",
-      "reviewed": false,
-      "rationale": "mandatory Neovim 0.12 popup/extmark/fail-closure pack is unavailable",
-      "normative_source": "docs/v1/index.md"
-    },
-    {
       "id": "SHADOW-V2-BHV-RED-P4-THREAD-MOVE-PRECONDITION",
       "kind": "v1_required_red",
       "legacy_id": "BHV-RED-P4-THREAD-MOVE-PRECONDITION",
@@ -2761,46 +2749,6 @@
       "coverage_category": "compatibility",
       "rationale": "Pending coverage for recovery after uncertain durability outcomes; this records no execution or proof.",
       "normative_source": "docs/v1/compatibility.md#durability-recovery"
-    },
-    {
-      "id": "BHV-RED-NEOVIM-PUBLIC-API-STATE",
-      "kind": "omission",
-      "aliases": [],
-      "status": "pending",
-      "reviewed": false,
-      "coverage_category": "neovim",
-      "rationale": "Pending coverage for the public Lua API, commands, and observable state; this records no execution or proof.",
-      "normative_source": "docs/v1/neovim.md#public-lua-api-commands-and-state"
-    },
-    {
-      "id": "BHV-RED-NEOVIM-BINARY-ELIGIBILITY",
-      "kind": "omission",
-      "aliases": [],
-      "status": "pending",
-      "reviewed": false,
-      "coverage_category": "neovim",
-      "rationale": "Pending coverage for binary resolution and source-buffer eligibility; this records no execution or proof.",
-      "normative_source": "docs/v1/neovim.md#binary-resolution-and-eligibility"
-    },
-    {
-      "id": "BHV-RED-NEOVIM-UI-ASYNC-CORRELATION",
-      "kind": "omission",
-      "aliases": [],
-      "status": "pending",
-      "reviewed": false,
-      "coverage_category": "neovim",
-      "rationale": "Pending coverage for UI rendering and stale asynchronous response suppression; this records no execution or proof.",
-      "normative_source": "docs/v1/neovim.md#observable-ui-and-async-rules"
-    },
-    {
-      "id": "BHV-RED-NEOVIM-FAIL-CLOSURE-DIRTY-BUFFERS",
-      "kind": "omission",
-      "aliases": [],
-      "status": "pending",
-      "reviewed": false,
-      "coverage_category": "neovim",
-      "rationale": "Pending coverage for blocked states, repair confirmation, and dirty-buffer mutation closure; this records no execution or proof.",
-      "normative_source": "docs/v1/neovim.md#fail-closure-and-dirty-buffers"
     },
     {
       "id": "BHV-RED-BODY-TRANSPORT-FRAMING",

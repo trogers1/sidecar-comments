@@ -10,7 +10,6 @@
       "docs/v1/domain-and-unicode.md",
       "docs/v1/source-and-location.md",
       "docs/v1/storage-security.md",
-      "docs/v1/neovim.md",
       "docs/v1/conformance.md"
     ],
     "plan": "plans/initial.md"
@@ -1283,10 +1282,6 @@
     {
       "id": "BHV-RED-PARSER-PROPERTIES-FUZZ",
       "reason": "mandatory production parser/domain property and fuzz packs are unavailable"
-    },
-    {
-      "id": "BHV-RED-NEOVIM-FAIL-CLOSURE",
-      "reason": "mandatory Neovim 0.12 popup/extmark/fail-closure pack is unavailable"
     },
     {
       "id": "BHV-RED-P4-THREAD-MOVE-PRECONDITION",

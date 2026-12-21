@@ -1,7 +1,7 @@
 # CLI releases
 
 This is a **CLI-only** release gate for the current format/protocol, not a full ecosystem conformance claim. This checkout prepares CLI 0.2.0 with format 2 and protocol 2; those version numbers are independent. No publication is authorized by the thread-context implementation task.
-The Neovim adapter is deferred. The historical required-red inventory and
+Editor plugins are maintained outside this repository. The historical CLI required-red inventory and
 `make full-red` remain separate, fail-closed obligations; passing the executable
 seed corpus does not imply that all inventory entries have runnable proof.
 See [v1 conformance](v1/conformance.md).
@@ -86,8 +86,7 @@ checks; a short fuzz run is not exhaustive proof.
 
 For an already staged binary, `make check` / `make cli-gate` requires both
 `SIDECAR_BIN` and `SIDECAR_CLI_VERSION`. `make test` also requires them so public
-CLI tests never silently use a substitute. `make test-neovim` deliberately
-fails as deferred. `make full-red` is not an alias of the CLI gate.
+CLI tests never silently use a substitute. `make full-red` is not an alias of the CLI gate.
 
 ## Homebrew tap
 

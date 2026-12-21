@@ -25,4 +25,4 @@ target=$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)
 [[ $target == "$RELEASE_SHA" ]] || { echo 'Stable tag changed' >&2; exit 1; }
 cd "$RELEASE_OUT"
 assets=(sidecar_darwin_arm64.tar.gz sidecar_linux_amd64.tar.gz checksums.txt)
-gh release create "$tag" --verify-tag --title "$tag" --latest --notes "CLI-only stable build $version ($RELEASE_SHA). Neovim is deferred." "${assets[@]}"
+gh release create "$tag" --verify-tag --title "$tag" --latest --notes "CLI-only stable build $version ($RELEASE_SHA)." "${assets[@]}"

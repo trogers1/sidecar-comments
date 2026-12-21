@@ -213,7 +213,7 @@ bash scripts/publish.sh > "$work/output"
   printf '%s\n' 'api --paginate repos/example/repo/releases --jq .[].tag_name' 'api --paginate --slurp repos/example/repo/git/matching-refs/tags/'
   printf 'api --method POST repos/example/repo/git/refs -f ref=refs/tags/v1.2.3 -f sha=%s\n' "$RELEASE_SHA"
   printf '%s\n' 'api repos/example/repo/commits/v1.2.3 --jq .sha'
-  printf 'release create v1.2.3 --verify-tag --title v1.2.3 --latest --notes CLI-only stable build 1.2.3 (%s). Neovim is deferred. sidecar_darwin_arm64.tar.gz sidecar_linux_amd64.tar.gz checksums.txt\n' "$RELEASE_SHA"
+  printf 'release create v1.2.3 --verify-tag --title v1.2.3 --latest --notes CLI-only stable build 1.2.3 (%s). sidecar_darwin_arm64.tar.gz sidecar_linux_amd64.tar.gz checksums.txt\n' "$RELEASE_SHA"
 } > "$work/expected-calls"
 cmp "$work/expected-calls" "$GH_CALLS"
 [[ -e $TAG_CREATED && -e $RELEASE_CREATED ]]

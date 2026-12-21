@@ -18,13 +18,16 @@ silently cleared by migration.
 
 `contracts/behavior-inventory-v1.json` is the machine-readable **seed
 inventory**, not an exhaustive or authoritative coverage claim. The shadow
-`contracts/packs/obligations-v2.json` reconciles all 152 v1 required-red entries
-and 72 registered pack scenarios, records 25 additional pending coverage cases,
+`contracts/packs/obligations-v2.json` reconciles all 151 v1 required-red entries
+and 72 registered pack scenarios, records 21 additional pending coverage cases,
 and marks four impossible semantic-precondition entries `not_applicable` after
-review. All remaining 245 entries are pending; these are traceability records,
-not executable proofs or an exhaustive requirement-to-test matrix. The runner
-generates the fixture-to-behavior coverage mapping from that seed inventory and
-the corpus, then rejects orphaned, duplicate, or mismatched mappings. Its
+review. All remaining 240 entries are pending; these are traceability records,
+not executable proofs or an exhaustive requirement-to-test matrix. Neovim plugin
+obligations belong to the external config repository and are removed here, not
+passed or discharged by CLI checks. Editor-facing CLI protocol capabilities
+remain in scope. The runner generates the fixture-to-behavior coverage mapping
+from that seed inventory and the corpus, then rejects orphaned, duplicate, or
+mismatched mappings. Its
 `required_red` entries are mandatory behavior packs without fixtures; they are
 explicit unavailable obligations, not deferred labels. `make contracts-check`
 validates the seed, documents, corpus, mapping, and goldens. `make
@@ -142,10 +145,10 @@ monotonic-clock and collision-retry obligations rather than treating generated
 UUID output as proof of either property.
 
 The pre-existing required-red packs for error precedence, secure-store
-races/durability, parser/domain properties and fuzzing, and Neovim fail closure
-remain. `full-red` therefore stays non-green. These historical obligations do
-not necessarily block the separate CLI-only release gate, and a passing CLI gate
-does not establish P5 completion.
+races/durability, and parser/domain properties and fuzzing remain. `full-red`
+therefore stays non-green. These historical obligations do not necessarily block
+the separate CLI-only release gate, and a passing CLI gate does not establish P5
+completion.
 
 ## Harness-only checks
 

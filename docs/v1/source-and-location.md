@@ -28,4 +28,4 @@ This table is normative and removes any parser/location ambiguity before a fixtu
 
 `validate --source` validates the supplied source and every non-`lost` stored location against it; it does not derive a source. For create, move, and apply operations that create or move a thread, derive the source by stripping one suffix from `--file`, validate it and resolve the requested location before ID generation, then repeat after taking the sidecar lock immediately before commit. There is no mutation `--source`. `lost` bypasses source access. A source change after that second validation is outside the sidecar transaction guarantee; an anchor mismatch at either check fails closed.
 
-Neovim uses its 0-based byte APIs by subtracting one from validated line and column values; it never converts character columns.
+Editor clients with 0-based byte APIs subtract one from validated line and column values; they must not substitute character columns.

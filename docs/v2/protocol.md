@@ -48,7 +48,7 @@ Request is exactly `{protocol:2,if_revision,source_revision,updates}`. Both guar
 
 A deleted report preserves IDs/messages and record but makes the active location unresolved, never lost. Explicit coordinates recapture CLI-owned tracking. Batch validation, both guards and final locked source revalidation precede one atomic commit. Any failure rejects the entire batch; no split commits. Results are `{source_revision,storage_revision,canonical_revision,outcomes}`, with outcomes in request order and editor evidence. Even a deleted-only batch validates its mandatory source guard. The sidecar cannot be absent on success because each update names an existing thread.
 
-Exact editor coordinates exclude insertions at either selection boundary (`right_gravity=true`, `end_right_gravity=false`). This is a client mapping responsibility, not an offline inference rule. Simulated supplied-coordinate tests cannot establish actual Neovim behavior.
+Exact editor coordinates exclude insertions at either selection boundary (`right_gravity=true`, `end_right_gravity=false`). This is a client mapping responsibility, not an offline inference rule. Simulated supplied-coordinate tests cannot establish actual editor-client behavior.
 
 ## Results and revisions
 

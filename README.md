@@ -17,7 +17,7 @@ No review server or account required. Keep the pair together locally, share them
 
 **Different text formats, same little sidecar:** Markdown, plain text, source code, and other UTF-8 text files. Location checking reads text; it does not interpret PDF, Word, or other binary document formats.
 
-> **Road conditions:** writes are supported on **macOS Apple Silicon** and **Linux x86-64**; other platforms have reduced, read-only support. Publication is gated on both supported platforms passing the CLI checks. Neovim integration is a [separate future feature](plans/neovim-adapter.md), not a requirement for the standalone CLI.
+> **Road conditions:** writes are supported on **macOS Apple Silicon** and **Linux x86-64**; other platforms have reduced, read-only support. Publication is gated on both supported platforms passing the CLI checks. Editor plugins are maintained separately; this repository owns the CLI and its public protocol.
 
 ## Install · hop aboard
 
@@ -375,7 +375,7 @@ Run the separate contract corpus with an independently supplied expected version
 SIDECAR_BIN="$PWD/bin/sidecar" SIDECAR_CLI_VERSION=dev make test-contract
 ```
 
-See the [release runbook](docs/releases.md) for the maintained CLI-only gate, bounded fuzzing, production race checks, artifact verification, and tag publication. The historical combined CLI/Neovim inventories remain reference material; passing the CLI gate does not claim completion of the deferred adapter or every historical conformance obligation.
+See the [release runbook](docs/releases.md) for the maintained CLI-only gate, bounded fuzzing, production race checks, artifact verification, and tag publication. Passing the CLI gate does not claim completion of every historical CLI conformance obligation. Editor-plugin implementation and testing are outside this repository.
 
 ## License
 
